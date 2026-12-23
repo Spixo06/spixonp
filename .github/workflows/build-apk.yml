@@ -13,7 +13,6 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - uses: android-actions/setup-android@v3
       - name: Tests du moteur de paiement
         run: ./gradlew --no-daemon :core:selfTest
       - name: APK démo (debug)
