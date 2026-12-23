@@ -1,0 +1,42 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'ma.s2m.tpe.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'ma.s2m.tpe'
+        minSdk 22          // Newland N910 (Android 7.x) et au-delà
+        targetSdk 29       // à aligner sur la version Android du parc Newland ciblé
+        versionCode 1
+        versionName '0.1.0'
+    }
+
+    // demo    : kernel + hôte simulés, s'installe sur n'importe quel Android
+    // newland : SDK Newland (libs/) + hôte TCP/TLS réel
+    flavorDimensions 'target'
+    productFlavors {
+        demo    { dimension 'target'; applicationIdSuffix '.demo'; versionNameSuffix '-demo' }
+        newland { dimension 'target' }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            // L'APK release newland doit ensuite être signé via l'outil de signature Newland
+            // pour s'installer sur un terminal en mode production.
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+
+dependencies {
+    implementation project(':core')
+    // Déposer ici les jar/aar fournis par Newland (SDK terminal + kernels EMV L2).
+    newlandImplementation fileTree(dir: 'libs', include: ['*.jar', '*.aar'])
+}

@@ -1,0 +1,14 @@
+plugins { id 'java-library' }
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
+}
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+
+// Tests autonomes sans dépendance externe : ./gradlew :core:selfTest
+tasks.register('selfTest', JavaExec) {
+    dependsOn 'testClasses'
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'ma.s2m.tpe.core.CoreSelfTest'
+}

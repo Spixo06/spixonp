@@ -1,0 +1,4 @@
+Déposez ici les bibliothèques fournies par Newland (sous NDA) :
+  - SDK terminal (accès lecteur puce / sans contact / piste, PIN pad sécurisé, imprimante, beeper, LED)
+  - Kernels EMV L2 : contact EMV, Visa payWave, Mastercard PayPass, PURE
+Elles ne sont utilisées que par le flavor « newland ».
